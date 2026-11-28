@@ -39,6 +39,7 @@ void AGuardCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
 
 }
 
+// Update walk speed value functionality.
 void AGuardCharacter::UpdateWalkSpeed(float NewWalkSpeed)
 {
 	if (GetCharacterMovement())

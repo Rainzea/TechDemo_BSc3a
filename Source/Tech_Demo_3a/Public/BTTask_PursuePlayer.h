@@ -13,5 +13,13 @@ UCLASS()
 class TECH_DEMO_3A_API UBTTask_PursuePlayer : public UBTTaskNode
 {
 	GENERATED_BODY()
-	
+
+public:
+	UBTTask_PursuePlayer();
+
+	virtual EBTNodeResult::Type ExecuteTask(UBehaviorTreeComponent& OwnerComp, uint8* NodeMemory) override;
+
+protected:
+	UPROPERTY(EditAnywhere, Category = "AI")
+	float PursuitSpeed = 500.0f;
 };

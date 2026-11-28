@@ -4,6 +4,8 @@
 
 #include "CoreMinimal.h"
 #include "AIController.h"
+#include "Perception/AISenseConfig_Sight.h"
+#include "Perception/AIPerceptionTypes.h"
 #include "GuardAIController.generated.h"
 
 /**
@@ -13,5 +15,31 @@ UCLASS()
 class TECH_DEMO_3A_API AGuardAIController : public AAIController
 {
 	GENERATED_BODY()
+
+public:
+	AGuardAIController();
+
+protected:
+	virtual void OnPossess(APawn* InPawn) override;
+
+	UPROPERTY(EditDefaultsOnly, Category = "AI")
+	TObjectPtr<UBehaviorTree> BehaviorTreeAsset;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "AI")
+	TObjectPtr<UAIPerceptionComponent> AIPerceptionComp;
+
+	UPROPERTY()
+	TObjectPtr<UAISenseConfig_Sight> SightConfig;
+
+	UPROPERTY(EditDefaultsOnly, Category = "AI")
+	float LineOfSightTimerDuration = 4.0f;
+
+private:
+	FTimerHandle GuardTimerHandle;
+
+	UFUNCTION()
+	void OnTargetPerceptionUpdated(AActor* Actor, FAIStimulus Stimulus);
+
+	void StartGuardTimer();
 	
 };
