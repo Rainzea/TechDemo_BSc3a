@@ -34,6 +34,14 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "AI")
 	float LineOfSightTimerDuration = 4.0f;
 
+	// Max value on suspicion gauge.
+	UPROPERTY(VisibleAnywhere, Category = "Guard Stats")
+	float SuspicionMax = 100.0f;
+
+	// Current value on suspicion gauge, zero by default.
+	UPROPERTY(VisibleAnywhere, Category = "Guard Stats")
+	float SuspicionCurrent = 0.0f;
+
 private:
 	FTimerHandle GuardTimerHandle;
 
