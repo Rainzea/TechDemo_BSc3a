@@ -21,5 +21,5 @@ public:
 
 protected:
 	UPROPERTY(EditAnywhere, Category = "AI")
-	float PursuitSpeed = 500.0f;
+	float PursuitSpeed = 300.0f;
 };

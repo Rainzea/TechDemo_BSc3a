@@ -21,7 +21,7 @@ public:
 
 protected:
 	UPROPERTY(EditAnywhere, Category = "AI")
-	float PatrolSpeed = 125.0f;
+	float PatrolSpeed = 75.0f;
 
 	UPROPERTY(EditAnywhere, Category = "AI")
 	float PatrolRadius = 1000.0f;
