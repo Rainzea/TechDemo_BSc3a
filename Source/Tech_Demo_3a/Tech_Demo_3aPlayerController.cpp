@@ -9,6 +9,7 @@
 #include "Engine/World.h"
 #include "EnhancedInputComponent.h"
 #include "Navigation/PathFollowingComponent.h"
+#include "NavigationSystem.h"
 #include "InputActionValue.h"
 #include "EnhancedInputSubsystems.h"
 #include "Engine/LocalPlayer.h"
@@ -19,14 +20,17 @@ ATech_Demo_3aPlayerController::ATech_Demo_3aPlayerController()
 	bIsTouch = false;
 	bMoveToMouseCursor = false;
 
-	// create the path following comp
-	PathFollowingComponent = CreateDefaultSubobject<UPathFollowingComponent>(TEXT("Path Following Component"));
-
 	// configure the controller
 	bShowMouseCursor = true;
 	DefaultMouseCursor = EMouseCursor::Default;
 	CachedDestination = FVector::ZeroVector;
 	FollowTime = 0.f;
+}
+
+void ATech_Demo_3aPlayerController::BeginPlay()
+{
+	Super::BeginPlay();
+
 }
 
 void ATech_Demo_3aPlayerController::SetupInputComponent()
@@ -95,9 +99,18 @@ void ATech_Demo_3aPlayerController::OnSetDestinationReleased()
 	// If it was a short press
 	if (FollowTime <= ShortPressThreshold)
 	{
+		APawn* ControlledPawn = GetPawn();
+		UE_LOG(LogTemp, Warning, TEXT("Pawn: %s | NavComp: %s"),
+			*GetNameSafe(ControlledPawn),
+			ControlledPawn ? *GetNameSafe(ControlledPawn->FindComponentByClass<UNavMovementComponent>()) : TEXT("None"));
+
 		// We move there and spawn some particles
 		UAIBlueprintHelperLibrary::SimpleMoveToLocation(this, CachedDestination);
-		UNiagaraFunctionLibrary::SpawnSystemAtLocation(this, FXCursor, CachedDestination, FRotator::ZeroRotator, FVector(1.f, 1.f, 1.f), true, true, ENCPoolMethod::None, true);
+
+		// UNiagaraFunctionLibrary::SpawnSystemAtLocat tbhion(this, FXCursor, CachedDestination, FRotator::ZeroRotator, FVector(1.f, 1.f, 1.f), true, true, ENCPoolMethod::None, true);
+
+		// Broadcast click location for other classes to access.
+		OnDestinationClicked.Broadcast(CachedDestination);
 	}
 
 	FollowTime = 0.f;
@@ -136,3 +149,5 @@ void ATech_Demo_3aPlayerController::UpdateCachedDestination()
 		CachedDestination = Hit.Location;
 	}
 }
+
+

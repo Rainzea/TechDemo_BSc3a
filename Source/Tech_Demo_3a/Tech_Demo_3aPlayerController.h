@@ -14,6 +14,9 @@ class UPathFollowingComponent;
 
 DECLARE_LOG_CATEGORY_EXTERN(LogTemplateCharacter, Log, All);
 
+// Broadcast destination.
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnDestinationClickedSignature, FVector, CachedDestnation);
+
 /**
  *  Player controller for a top-down perspective game.
  *  Implements point and click based controls
@@ -24,6 +27,7 @@ class ATech_Demo_3aPlayerController : public APlayerController
 	GENERATED_BODY()
 
 protected:
+	virtual void BeginPlay() override;
 
 	/** Component used for moving along a NavMesh path. */
 	UPROPERTY(VisibleDefaultsOnly, Category = AI)
@@ -65,6 +69,13 @@ public:
 
 	/** Constructor */
 	ATech_Demo_3aPlayerController();
+
+	UPROPERTY(BlueprintAssignable, Category = "Input")
+	FOnDestinationClickedSignature OnDestinationClicked;
+
+	// Store cached destination for use in click marker.
+	UFUNCTION(BlueprintPure, Category = "Input")
+	FVector GetCachedDestination() const { return CachedDestination; }
 
 protected:
 
