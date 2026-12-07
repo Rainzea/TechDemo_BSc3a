@@ -33,7 +33,7 @@ APlayerClickMarker::APlayerClickMarker()
 // Called when the game starts or when spawned
 void APlayerClickMarker::BeginPlay()
 {
-	Super::BeginPlay()
+	Super::BeginPlay();
 
 	// Cast to access player controller/#.
 	if (ATech_Demo_3aPlayerController* MyPC = Cast<ATech_Demo_3aPlayerController>(UGameplayStatics::GetPlayerController(GetWorld(), 0)))
