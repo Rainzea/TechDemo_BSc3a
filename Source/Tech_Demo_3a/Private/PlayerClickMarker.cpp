@@ -7,6 +7,7 @@
 #include "Perception/AISense_Sight.h"
 #include "Perception/AISense_Hearing.h" // Not needed yet?
 #include "Tech_Demo_3aPlayerController.h"
+#include "Engine/World.h"
 
 
 // Sets default values
@@ -18,7 +19,13 @@ APlayerClickMarker::APlayerClickMarker()
 		FXCursor = FXCursorAsset.Object;
 	}
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
-	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.bCanEverTick = false;
+
+	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
+	FXCursorComp = CreateDefaultSubobject<UNiagaraComponent>(TEXT("FXCursor"));
+	FXCursorComp->SetupAttachment(RootComponent);
+	FXCursorComp->SetRelativeLocation(FVector(0.0f, 0.0f, -15.0f));
+
 
 	// Attaches perception stimuli source component to allow detection (for footprints).
 	StimuliSource = CreateDefaultSubobject<UAIPerceptionStimuliSourceComponent>(TEXT("StimuliSource"));
@@ -35,7 +42,10 @@ void APlayerClickMarker::BeginPlay()
 {
 	Super::BeginPlay();
 
-	// Cast to access player controller/#.
+	StartTime = GetWorld()->GetTimeSeconds();
+	//SetLifeSpan(MaxDuration);
+
+	// Cast to access player controller.
 	if (ATech_Demo_3aPlayerController* MyPC = Cast<ATech_Demo_3aPlayerController>(UGameplayStatics::GetPlayerController(GetWorld(), 0)))
 	{
 
@@ -43,17 +53,13 @@ void APlayerClickMarker::BeginPlay()
 		// FVector TargetLocation = MyPC->GetCachedDestination();
 		// UNiagaraFunctionLibrary::SpawnSystemAtLocation(this, FXCursor, TargetLocation, FRotator::ZeroRotator, FVector(1.f, 1.f, 1.f), true, true, ENCPoolMethod::None, true);
 	}
-	else
-	{
-		GEngine->AddOnScreenDebugMessage(-1, 10.f, FColor::Red, TEXT("2. ERROR: PlayerController Cast FAILED"));
-	}
 }
 
 // Spawns Niagara system at cached/clicked location.
 void APlayerClickMarker::SpawnDestinationVFX(FVector CachedLocation)
 {
-
-	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Yellow, TEXT("Click registered by PlayerClickMarker."));
+	SetActorLocation(CachedLocation + FVector(0.0f, 0.0f, 15.0f));
+	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Yellow, TEXT("Click registered by PlayerClickMarker.")); // Debug.
 	if (FXCursor)
 	{
 		UNiagaraFunctionLibrary::SpawnSystemAtLocation(this, FXCursor, CachedLocation, FRotator::ZeroRotator, FVector(1.f, 1.f, 1.f), true, true, ENCPoolMethod::None, true);
