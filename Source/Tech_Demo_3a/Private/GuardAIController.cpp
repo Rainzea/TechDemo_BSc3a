@@ -27,6 +27,12 @@ AGuardAIController::AGuardAIController()
 
 }
 
+// void AGuardAIController::BeginPlay()
+//{
+	//Sphere->OnComponentBeginOverlap.AddDynamic(this, &AGuardAIController::OverlapBegin);
+	//Sphere->OnComponentEndOverlap.AddDynamic(this, &AGuardAIController::OverlapEnd);
+//}
+
 void AGuardAIController::OnPossess(APawn* InPawn)
 {
 	Super::OnPossess(InPawn);
